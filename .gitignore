@@ -1,0 +1,15 @@
+.deps/
+.venv/
+node_modules/
+__pycache__/
+matches/
+*.pyc
+FieldScout.zip
+video_1220/*.mp4
+!video_1220/Q7.mp4
+
+dist/
+FieldScout-Team.zip
+.env
+.env.*
+*.fieldscout

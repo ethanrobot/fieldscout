@@ -1,0 +1,88 @@
+dialog:has(.calibration):not(:has(.working)){width:min(1170px,96vw);max-width:96vw;max-height:95dvh;overflow:auto}
+dialog:has(.calibration) .modaltitle{margin-bottom:6px}
+.calibration{font-size:14px}
+.mark-header,.mark-guide,.mark-scrub,.mark-bottom,.mark-row,.mark-tools,.mark-side h3,.mark-help{display:flex;align-items:center;gap:10px}
+.mark-header{color:var(--muted);margin-bottom:16px;font-size:13px}
+.mark-header span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mark-header button{color:var(--mint);flex:none}
+.mark-header .mark-guide-toggle{margin-left:auto;gap:7px;font-weight:600;min-height:28px;color:var(--muted)}
+.mark-guide-toggle svg{width:16px;height:16px}
+.mark-guide-toggle i{display:flex;align-items:center;width:30px;height:17px;padding:3px;border-radius:14px;background:#40516b}
+.mark-guide-toggle i:after{content:"";width:11px;height:11px;background:white;border-radius:50%}
+.mark-guide-toggle[aria-pressed=true]{color:var(--mint)}
+.mark-guide-toggle[aria-pressed=true] i{background:var(--mint);justify-content:end}
+.mark-guide-toggle[aria-pressed=true] i:after{background:#051620}
+.mark-legend,.mark-legend span{display:flex;align-items:center;gap:6px}
+.mark-legend{gap:14px;min-height:25px;margin-top:6px;font-size:12px;color:#c0cedf;flex-wrap:wrap}
+.mark-legend small{font-size:inherit;color:var(--muted)}
+.mark-legend span:before{content:"";width:14px;height:10px;border-radius:3px;border:1.5px dashed #51ffdc}
+.mark-legend span+span:before{border-color:#ff6173 #5ebeff #5ebeff #ff6173}
+.mark-grid{display:grid;grid-template-columns:minmax(0,1fr) 242px;gap:20px}
+.mark-main,.mark-side{min-width:0}
+.mark-guide{padding:9px 13px;background:#122739;border-radius:9px 9px 0 0;min-height:42px;flex-wrap:wrap}
+.mark-guide button{margin-left:auto;color:var(--mint);font-size:13px}
+.mark-guide svg,.mark-side h3 span,.mark-scrub button:nth-child(2){color:var(--mint)}
+.mark-frame{position:relative;background:#040911;overflow:hidden;user-select:none}
+.mark-frame[data-placing=true]{cursor:crosshair}
+.mark-frame video{display:block;position:static;width:100%;height:auto;pointer-events:none}
+.mark-references{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;filter:drop-shadow(0 1px 1px #020919)}
+.mark-references *{vector-effect:non-scaling-stroke}
+.mark-references [role=button]{pointer-events:visiblePainted;cursor:pointer;outline:none}
+.mark-references .guide-confirmed{pointer-events:visiblePainted;cursor:default}
+.mark-references [role=button]:is(:hover,:focus-visible){opacity:1}
+.mark-references [role=button]:is(:hover,:focus-visible)>rect{stroke:white;stroke-dasharray:none;fill-opacity:.28}
+.mark-references .guide-tag rect{stroke-dasharray:none}
+.mark-references .guide-tag text{pointer-events:none}
+.mark-zoom{position:absolute;pointer-events:none;top:12px;width:min(134px,26%);border:2px solid white;border-radius:50%;box-shadow:0 3px 16px #010710b0}
+.mark-dot{position:absolute;pointer-events:none;width:19px;height:19px;transform:translate(-50%,-50%);border:2px solid var(--tone);border-radius:50%;box-shadow:0 0 0 1px #04131f,0 0 12px var(--tone);display:grid;place-items:center}
+.mark-dot:after{content:"";width:5px;height:5px;background:white;box-shadow:0 0 0 1px #030a10;border-radius:50%}
+.mark-dot.hive-dot{border-radius:4px;width:23px;height:19px}
+.mark-dot.chosen{outline:2px solid white;outline-offset:3px}
+.mark-dot b{position:absolute;bottom:calc(100% + 6px);white-space:nowrap;padding:1px 5px;background:#07131fef;border:1px solid var(--tone);border-radius:5px;font-size:13px}
+.mark-scrub{background:#08111e;border-radius:0 0 9px 9px;padding:12px 14px;gap:13px}
+.mark-scrub input{flex:1}
+.mark-scrub time{font-size:13px;font-weight:600}
+.mark-scrub time:last-child,.mark-help{color:var(--muted)}
+.mark-help{margin-top:10px;font-size:13px;gap:6px}
+.mark-help svg,.mark-tools svg{width:15px;height:15px}
+.mark-side{display:grid;align-content:start;gap:9px}
+.mark-side h3{justify-content:space-between;min-height:34px;font-size:16px}
+.mark-side h3 span{font-size:14px}
+.mark-row button{flex:1;justify-content:start;font-weight:600;border:1px solid var(--stroke);border-radius:8px;min-height:41px;padding:6px 10px;gap:8px;white-space:nowrap}
+.mark-row button[aria-pressed=true],.mark-row button:hover{border-color:var(--tone);background:color-mix(in srgb,var(--tone) 14%,#081625);color:white}
+.mark-row button span{display:grid;place-items:center;background:var(--tone);font-weight:800;font-size:13px;color:#041322;width:21px;height:21px;border-radius:50%}
+.mark-row button svg{width:15px;height:15px;stroke-width:3}
+.mark-row input:not([type=range]){width:46%;height:41px;font-size:16px;font-weight:650;text-align:center}
+.mark-row input::placeholder{font-size:13px;color:var(--muted);font-weight:400}
+.mark-tools{justify-content:space-between;color:#d2e1f1;border-top:1px solid var(--rule);padding:13px 0 0;margin-top:4px}
+.mark-tools button{gap:5px}
+.mark-bottom{border-top:1px solid var(--stroke);padding-top:16px;margin-top:18px}
+.mark-bottom p{margin:0 auto 0 0}
+.calibration :disabled{opacity:.43;cursor:default}
+@media(max-width:880px){
+  dialog:has(.calibration) .inner{padding:14px}
+  .mark-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .mark-side{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mark-side h3,.mark-tools{grid-column:1/-1}
+  .mark-bottom{flex-wrap:wrap;justify-content:flex-end}
+  .mark-bottom p{width:100%}
+}
+@media(max-width:560px){
+  .mark-header{gap:6px;font-size:12px;margin-bottom:9px}
+  .mark-guide-toggle svg{display:none}
+  .mark-legend{gap:7px;font-size:11px}
+  .mark-references rect{stroke-width:1.25;stroke-dasharray:4 2}
+  .mark-references circle,.mark-references path{stroke-width:1}
+  .mark-guide{font-size:12px;gap:4px;padding:7px;min-height:36px}
+  .mark-guide svg{display:none}
+  .mark-scrub{gap:8px;padding:10px 8px}
+  .mark-scrub time{font-size:11px}
+  .mark-row,.mark-side{gap:5px}
+  .mark-row button{padding:5px;gap:3px;font-size:12px;min-height:35px}
+  .mark-row button span{width:17px;height:17px}
+  .mark-row input:not([type=range]){padding:3px 1px;font-size:13px;height:35px}
+  .mark-row input::placeholder{font-size:11px}
+  .mark-dot b{font-size:10px;padding:0 2px}
+  .mark-dot,.mark-dot.hive-dot{height:12px;width:12px}
+  .mark-bottom button{padding:0 8px;font-size:12px}
+}

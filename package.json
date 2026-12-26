@@ -1,0 +1,1 @@
+{"name":"fieldscout","private":true,"type":"module","scripts":{"build":"node build.mjs","test":"node --test replay.test.js portable.test.js","start":"python server.py"},"dependencies":{"lucide-react":"^0.562.0","mediabunny":"1.66.8","react":"^19.2.0","react-dom":"^19.2.0"},"devDependencies":{"vite":"^7.3.0"}}

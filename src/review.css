@@ -1,0 +1,65 @@
+.tablepanel td,.tablepanel th{padding-inline:8px}
+.tablepanel td button{min-height:24px;width:100%;gap:6px}
+.tablepanel td button:hover{color:var(--mint);background:#18313c;border-radius:5px}
+.tablepanel tr:hover td{background:#101d2f}
+.edit-team svg,.view-notes svg,.reset-counts svg{width:14px;height:14px}
+.edit-team svg{color:var(--muted)}
+.view-notes{font-size:13px;color:#bed0e7}
+.view-notes[aria-pressed=true],.manual-key,.reset-counts,.scout-notes .subtle{color:var(--mint)}
+.review-panel{border-top:1px solid var(--rule);margin-top:14px;padding:15px 16px 0;scroll-margin:20px}
+.review-head,.review-teams,.stage-review h3,.stage-review li,.scout-notes>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.review-head h2{font-size:16px}
+.review-head h2 svg{width:20px;height:20px}
+.review-teams{border:1px solid var(--rule);border-radius:8px;padding:3px;gap:3px;background:#060f1b}
+.review-teams button{padding:3px 14px;flex:1;border-radius:5px;font-size:14px;font-weight:600;gap:5px}
+.review-teams button:before,.stage-review h3:before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--c)}
+.review-teams button[aria-pressed=true]{background:#23364c;box-shadow:inset 0 -2px var(--c)}
+.review-teams i{background:var(--mint);width:5px;height:5px;border-radius:50%}
+.review-body{display:grid;grid-template-columns:1fr 1fr 1.18fr;gap:12px;margin-top:14px}
+.stage-review,.scout-notes{min-width:0;border:1px solid #28394e;border-radius:9px;background:#101b2b;padding:13px 16px}
+.stage-review h3,.scout-notes label{font-size:15px;font-weight:600;color:var(--phase,var(--ink))}
+.stage-review h3:before{background:var(--phase);width:3px;height:14px;border-radius:2px}
+.stage-review small,.scout-notes small{color:var(--muted);font-size:12px;font-weight:400;margin-left:auto}
+.stage-review ul{list-style:none;padding:0;margin:9px 0 0}
+.stage-review li{font-size:13px;color:#d8e1f0;min-height:32px;border-top:1px solid #26354a}
+.stage-review li button{color:var(--mint);font-size:12px;gap:4px;padding:4px}
+.stage-review li button:hover{background:#18313c;border-radius:5px}
+.stage-review li svg{width:12px;height:12px}
+.scout-notes{display:flex;flex-direction:column;gap:9px}
+.scout-notes small{margin:0}
+.scout-notes textarea{resize:vertical;flex:1 0 auto;width:100%;min-height:72px;padding:8px 11px;font:inherit;font-size:14px;color:var(--ink);background:#08111f;border:1px solid #364b66;border-radius:6px}
+.scout-notes textarea:focus{outline:1px solid var(--mint)}
+.scout-notes textarea::placeholder{color:#96a7bf}
+.scout-notes .subtle{background:#103531;border:1px solid #235854}
+.review-panel .note{margin-inline:0;font-size:12px}
+dialog:has(.summary-form){width:min(585px,94%);max-height:94dvh;overflow:auto}
+.summary-form fieldset{min-width:0;padding:8px 14px 11px;margin:17px 0 0;border:1px solid #334965;border-radius:9px}
+.summary-form legend{color:var(--phase);padding-inline:6px;font-weight:600}
+.summary-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 13px}
+.summary-form .phase-auto .summary-fields{grid-template-columns:repeat(4,minmax(0,1fr))}
+.summary-fields label{margin:0;gap:4px;font-size:13px}
+.summary-form output{display:block;text-align:right;margin-top:9px;color:var(--phase);font-size:13px}
+.count-field{position:relative}
+.count-field input.adjusted{border-color:#319a8d;background:#0c292d;color:var(--mint)}
+.count-field button{position:absolute;right:0;top:0;color:var(--mint)}
+.count-field svg{width:14px;height:16px}
+.summary-form .actions{margin-top:17px}
+.reset-counts{font-size:13px;gap:5px;margin-right:auto}
+@media(max-width:1020px){
+ .review-body{grid-template-columns:1fr 1fr}
+ .scout-notes{grid-column:1/-1}
+ .tablepanel tr>:first-child{position:sticky;left:0;background:#0e1a2a}
+}
+@media(max-width:620px){
+ .review-panel{padding:12px 10px 0}
+ .review-head{align-items:stretch;flex-direction:column}
+ .review-teams button{padding:4px 0;font-size:13px}
+ .review-body{grid-template-columns:1fr;gap:8px}
+ .stage-review,.scout-notes{padding:10px 12px}
+ .summary-form .phase-auto .summary-fields,.summary-form .phase-tele .summary-fields{grid-template-columns:1fr 1fr}
+ .summary-fields{gap:9px}
+ dialog:has(.summary-form) .inner{padding:16px}
+ .summary-form fieldset{padding-inline:10px}
+ .summary-fields select{padding-inline:5px}
+ .summary-form .actions{gap:6px}
+}
