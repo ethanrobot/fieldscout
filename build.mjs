@@ -1,6 +1,8 @@
 import {build} from 'vite'
 import {readFile,writeFile,copyFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
+import {createRequire} from 'node:module'
+import {dirname,join} from 'node:path'
 
 const movie=await readFile('video_1220/Q7.mp4')
 const result=await build({
@@ -24,10 +26,13 @@ const js=output.find(a=>a.type==='chunk'&&a.isEntry)
 const css=output.find(a=>a.fileName.endsWith('.css'))
 if(!js||!css||js.imports.length||js.dynamicImports.length)throw Error('Expected one self-contained JS bundle plus CSS')
 const packages=['react','react-dom','scheduler','lucide-react','mediabunny']
+// pnpm can install scheduler only within react-dom's dependency tree.
+const fromReactDOM=createRequire(import.meta.resolve('react-dom'))
 const notices=(await Promise.all(packages.map(async name=>{
-  const path='node_modules/'+name+'/'
-  const version=JSON.parse(await readFile(path+'package.json','utf8')).version
-  return name+' '+version+'\nSource: https://registry.npmjs.org/'+name+'/-/'+name+'-'+version+'.tgz\n'+await readFile(path+'LICENSE','utf8')
+  const manifest=name==='scheduler'?fromReactDOM.resolve('scheduler/package.json'):join('node_modules',name,'package.json')
+  const version=JSON.parse(await readFile(manifest,'utf8')).version
+  const license=await readFile(join(dirname(manifest),'LICENSE'),'utf8')
+  return name+' '+version+'\nSource: https://registry.npmjs.org/'+name+'/-/'+name+'-'+version+'.tgz\n'+license
 }))).join('\n\n')
 
 const page=(styles,scripts)=>`<!doctype html>
